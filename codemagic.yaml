@@ -1,0 +1,19 @@
+workflows:
+  chatgpt-uni-z:
+    name: ChatGPT UNI-Z APK
+    max_build_duration: 60
+    instance_type: linux_x2
+    environment:
+      java: 17
+    scripts:
+      - name: Extract project and build APK
+        script: |
+          set -e
+          unzip -q ChatGPT-UNI-Z-Android-Project.zip
+          cd ChatGPT-UNI-Z
+          curl -L https://services.gradle.org/distributions/gradle-8.6-bin.zip -o gradle.zip
+          unzip -q gradle.zip
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
+          ./gradle-8.6/bin/gradle assembleDebug
+    artifacts:
+      - ChatGPT-UNI-Z/app/build/outputs/apk/debug/*.apk
